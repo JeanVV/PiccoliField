@@ -407,4 +407,9 @@ public class AsistenciaRepository {
         }
         return 0;
     }
+
+    // calcular la cantidad de tardanzas
+
+
 }
+

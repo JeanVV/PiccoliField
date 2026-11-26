@@ -10,12 +10,16 @@ import com.piccolifield.data.local.dao.AsistenciaOfflineDao;
 import com.piccolifield.data.local.dao.IncidenciaOfflineDao;
 import com.piccolifield.data.local.dao.PedidoDao;
 import com.piccolifield.data.local.dao.ProductoCacheDao;
+import com.piccolifield.data.local.dao.ProspectoOfflineDao;
+import com.piccolifield.data.local.dao.PuntoDistribucionCacheDao;
 import com.piccolifield.data.local.dao.ReposicionOfflineDao;
 import com.piccolifield.data.local.dao.VentaOfflineDao;
 import com.piccolifield.data.local.entity.AsistenciaOfflineEntity;
 import com.piccolifield.data.local.entity.IncidenciaOfflineEntity;
 import com.piccolifield.data.local.entity.PedidoEntity;
 import com.piccolifield.data.local.entity.ProductoCacheEntity;
+import com.piccolifield.data.local.entity.ProspectoOfflineEntity;
+import com.piccolifield.data.local.entity.PuntoDistribucionCacheEntity;
 import com.piccolifield.data.local.entity.ReposicionOfflineEntity;
 import com.piccolifield.data.local.entity.VentaOfflineEntity;
 
@@ -26,9 +30,11 @@ import com.piccolifield.data.local.entity.VentaOfflineEntity;
         AsistenciaOfflineEntity.class,
         ProductoCacheEntity.class,
         PedidoEntity.class,
-        ReposicionOfflineEntity.class
+        ReposicionOfflineEntity.class,
+        ProspectoOfflineEntity.class,
+        PuntoDistribucionCacheEntity.class
     },
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -42,6 +48,8 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract ProductoCacheDao productoCacheDao();
     public abstract PedidoDao pedidoDao();
     public abstract ReposicionOfflineDao reposicionOfflineDao();
+    public abstract ProspectoOfflineDao prospectoOfflineDao();
+    public abstract PuntoDistribucionCacheDao puntoDistribucionCacheDao();
 
     public static AppDatabase getInstance(Context context) {
         if (INSTANCE == null) {

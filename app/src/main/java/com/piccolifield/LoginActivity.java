@@ -83,6 +83,7 @@ public class LoginActivity extends AppCompatActivity {
         apiService.iniciarSesion(new LoginRequest(email, password)).enqueue(new Callback<ResponseBody>() {
             @Override
             public void onResponse(@NonNull Call<ResponseBody> call, @NonNull Response<ResponseBody> response) {
+                if (isFinishing() || isDestroyed() || binding == null) return;
                 binding.btnIniciarSesion.setEnabled(true);
 
                 if (response.isSuccessful() && response.body() != null) {
