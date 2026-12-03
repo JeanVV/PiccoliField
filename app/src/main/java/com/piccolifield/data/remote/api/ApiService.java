@@ -24,6 +24,7 @@ import com.piccolifield.data.remote.dto.request.RevisionIncidenciaRequest;
 import com.piccolifield.data.remote.dto.request.AtenderIncidenciaRequest;
 import com.piccolifield.data.remote.dto.request.ReportarIncidenciaRequest;
 import com.piccolifield.data.remote.dto.request.ResolverAlertaRequest;
+import com.piccolifield.data.remote.dto.request.CierreVisitaRequest;
 import com.piccolifield.data.remote.dto.request.DispositivoRequest;
 import com.piccolifield.data.remote.dto.request.FcmTokenRequest;
 import com.piccolifield.data.remote.dto.request.JustificationRequest;
@@ -434,4 +435,7 @@ public interface ApiService {
 
     @PUT("dispositivo")
     Call<ApiResponse<Object>> actualizarDispositivo(@Body DispositivoRequest request);
+
+    @POST("visitas/cierre")
+    Call<ApiResponse<Object>> registrarCierreVisita(@Body CierreVisitaRequest request);
 }

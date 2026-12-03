@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/color_fondo"
+    android:padding="20dp">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"
+        android:background="#CCCCCC" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Cierre de Visita Comercial"
+        android:textColor="@color/cafe_profundo"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp" />
+
+    <!-- 1. Seleccionar Resultado -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Resultado de la Visita:"
+        android:textColor="#333333"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginBottom="16dp"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="12dp"
+        app:strokeColor="#E5D5C0"
+        app:strokeWidth="1dp"
+        app:cardElevation="0dp">
+
+        <Spinner
+            android:id="@+id/spinnerResultadoCierre"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@null"
+            android:paddingHorizontal="12dp" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 2. CAMPO CONDICIONAL: Fecha de Reprogramación (Solo si es REPROGRAMADA) -->
+    <LinearLayout
+        android:id="@+id/llCampoReprogramacion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nueva Fecha y Hora de Reprogramación (*Obligatoria):"
+            android:textColor="#D32F2F"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="12dp"
+            app:strokeColor="#D32F2F"
+            app:strokeWidth="1dp"
+            app:cardElevation="0dp">
+
+            <EditText
+                android:id="@+id/etFechaReprogramada"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@null"
+                android:focusable="false"
+                android:clickable="true"
+                android:hint="Seleccionar fecha posterior a hoy..."
+                android:paddingHorizontal="12dp"
+                android:textColor="@color/cafe_profundo"
+                android:textColorHint="@color/color_text_muted"
+                android:textSize="14sp" />
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+
+    <!-- 3. Observación -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Observación del Cierre:"
+        android:textColor="#333333"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="90dp"
+        android:layout_marginBottom="16dp"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="12dp"
+        app:strokeColor="#E5D5C0"
+        app:strokeWidth="1dp"
+        app:cardElevation="0dp">
+
+        <EditText
+            android:id="@+id/etObservacionCierre"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@null"
+            android:gravity="top|start"
+            android:padding="12dp"
+            android:hint="Comentarios o resumen del cierre de visita..."
+            android:textColorHint="@color/color_text_muted"
+            android:textColor="@color/cafe_profundo"
+            android:textSize="14sp" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 4. Geolocalización Info -->
+    <TextView
+        android:id="@+id/tvUbicacionGps"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📍 Ubicación Cierre: Obteniendo GPS..."
+        android:textColor="@color/color_text_muted"
+        android:textSize="12sp"
+        android:layout_marginBottom="20dp" />
+
+    <!-- 5. Botón Enviar -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRegistrarCierreVisita"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="Registrar Cierre"
+        app:backgroundTint="@color/chocolate"
+        android:textColor="@android:color/white"
+        app:cornerRadius="12dp" />
+
+</LinearLayout>

@@ -319,6 +319,19 @@
                 </RadioGroup>
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCerrarVisitaProspecto"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="12dp"
+                    android:backgroundTint="@color/chocolate"
+                    android:text="Cerrar Visita Comercial"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="12dp" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnActualizarEstadoProspecto"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"

@@ -82,6 +82,15 @@ public class DetalleProspectoBottomSheet extends BottomSheetDialogFragment {
 
         binding.btnCerrarDetalleProspecto.setOnClickListener(v -> dismiss());
 
+        binding.btnCerrarVisitaProspecto.setOnClickListener(v -> {
+            if (prospecto != null) {
+                CierreVisitaBottomSheet bottomSheet = new CierreVisitaBottomSheet(prospecto.getId(), () -> {
+                    recargarDetalleDesdeApi();
+                });
+                bottomSheet.show(getChildFragmentManager(), "CierreVisita");
+            }
+        });
+
         renderizarProspecto(prospecto);
         configurarSelectorEstado();
         recargarDetalleDesdeApi();

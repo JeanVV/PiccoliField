@@ -39,7 +39,7 @@ import retrofit2.Response;
 public class DetalleProspectoActivity extends AppCompatActivity {
 
     private TextView tvNombreProspecto, tvZonaTipo, tvEstadoProspecto, btnNuevoSeguimiento;
-    private MaterialButton btnVerUbicacion, btnConvertirPDV;
+    private MaterialButton btnVerUbicacion, btnConvertirPDV, btnCerrarVisita;
     private RecyclerView rvSeguimientos;
     
     private SeguimientoAdapter adapter;
@@ -76,10 +76,21 @@ public class DetalleProspectoActivity extends AppCompatActivity {
         btnNuevoSeguimiento = findViewById(R.id.btnNuevoSeguimiento);
         btnVerUbicacion = findViewById(R.id.btnVerUbicacion);
         btnConvertirPDV = findViewById(R.id.btnConvertirPDV);
+        btnCerrarVisita = findViewById(R.id.btnCerrarVisita);
         rvSeguimientos = findViewById(R.id.rvSeguimientos);
         ImageView btnBack = findViewById(R.id.btnBack);
 
         btnBack.setOnClickListener(v -> finish());
+
+        if (btnCerrarVisita != null) {
+            btnCerrarVisita.setOnClickListener(v -> {
+                CierreVisitaBottomSheet bottomSheet = new CierreVisitaBottomSheet(idProspecto, () -> {
+                    cargarDetalleProspecto(idProspecto);
+                    cargarSeguimientos(idProspecto);
+                });
+                bottomSheet.show(getSupportFragmentManager(), "CierreVisita");
+            });
+        }
 
         // 2. Setup RecyclerView
         rvSeguimientos.setLayoutManager(new LinearLayoutManager(this));
